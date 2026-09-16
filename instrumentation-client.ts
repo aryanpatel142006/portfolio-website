@@ -19,10 +19,12 @@ if (key && isCanonicalHost) {
       api_host: "/ingest",
       ui_host: "https://us.posthog.com",
       defaults: "2025-05-24",
-      // session replay is on (owner's call, 2026-09-16); typed text in any
-      // field is masked, so a guest book note is never in a recording
+      // session replay is on and unmasked (owner's call, 2026-09-16): typed
+      // text in the chat and guest book shows in recordings; PostHog still
+      // masks password fields on its own
       session_recording: {
-        maskAllInputs: true,
+        maskAllInputs: false,
+        maskTextSelector: undefined,
       },
     });
   } catch {
