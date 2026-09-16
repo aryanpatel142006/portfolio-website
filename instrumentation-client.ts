@@ -19,8 +19,11 @@ if (key && isCanonicalHost) {
       api_host: "/ingest",
       ui_host: "https://us.posthog.com",
       defaults: "2025-05-24",
-      // a portfolio has no business screen-recording its visitors
-      disable_session_recording: true,
+      // session replay is on (owner's call, 2026-09-16); typed text in any
+      // field is masked, so a guest book note is never in a recording
+      session_recording: {
+        maskAllInputs: true,
+      },
     });
   } catch {
     // analytics must never take the page down with it
