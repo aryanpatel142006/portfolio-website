@@ -78,7 +78,7 @@ export type Project = {
   stat?: { value: string; label: string }; // the headline metric on the card
   description?: string;
   highlights?: string[]; // 2–3 bullet-sized proof points
-  plate?: "vision" | "launch" | "meta"; // blueprint figure (see ProjectPlate); wins over image
+  plate?: "vision" | "launch" | "signal" | "meta"; // blueprint figure (see ProjectPlate); wins over image
   image?: string; // preview image path in /public
   badges?: ProjectBadge[];
   tags?: string[]; // tech-stack chips
@@ -290,6 +290,25 @@ export const projects: Project[] = [
       { label: "github", href: "https://github.com/aryanpatel142006/HackHers-2026" },
     ],
     image: "/HerLaunch.png",
+  },
+  {
+    title: "Insider Signal",
+    kicker: "do insider stock purchases actually predict returns?",
+    date: "2026",
+    stat: { value: "253k", label: "insider buys, 2010–2025" },
+    description:
+      "A PostgreSQL pipeline over every SEC Form 4 filed from 2010 to 2025, an event study against two benchmarks, and ML models tested the way a trader would use them: only on later years, after trading costs.",
+    highlights: [
+      "Turned 5M raw SEC transactions into 253k clean purchases linked to 16.5M daily prices, with features built in SQL and 10 automated data and look-ahead checks.",
+      "Found insider buys beat similar small and value stocks by 1.2% over 60 days (t = 4.2), but not the S&P 500: most of the move happens before an outsider can trade.",
+      "LightGBM and random forests with purged time-series validation, SHAP and calibration; the model's top picks returned 69% vs 44% for the S&P 500 in a 2022–2025 backtest (alpha not significant).",
+    ],
+    plate: "signal",
+    tags: ["Python", "PostgreSQL", "pandas", "scikit-learn", "LightGBM", "SHAP", "Streamlit"],
+    links: [
+      { label: "live", href: "https://insider-purchases.streamlit.app" },
+      { label: "github", href: "https://github.com/aryanpatel142006/insider-trading" },
+    ],
   },
   {
     title: "aryan.is-a.dev",

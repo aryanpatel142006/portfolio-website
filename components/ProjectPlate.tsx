@@ -2,7 +2,7 @@
     drawn in the site's own ink + accent tokens, so they adapt to both
     themes. One motif per project, keyed by `Project.plate`. */
 
-export type PlateKind = "vision" | "launch" | "meta";
+export type PlateKind = "vision" | "launch" | "signal" | "meta";
 
 const MONO = "var(--font-mono), monospace";
 
@@ -206,11 +206,51 @@ function LaunchPlate() {
   );
 }
 
+/* ── Insider purchases: average return vs the S&P 500 around a buy ─ */
+// Real data: all 121,768 purchases, trading days −20 → +60, every 2nd day.
+const CAR_PATH =
+  "60,93.9 69,102.7 78,112.1 87,121.3 96,132.2 105,143.7 114,157.6 123,175.1 132,201.2 141,213.2 146,207.8 150,190.5 159,187.2 168,186.1 177,185.1 186,185.5 195,186.2 204,186.2 213,186.3 222,187.0 231,187.5 240,188.9 249,189.0 258,189.4 267,189.8 276,190.3 285,189.0 294,190.2 303,190.7 312,191.7 321,192.7 330,193.2 339,192.7 348,192.6 357,191.8 366,190.8 375,190.2 384,189.9 393,189.0 402,187.3 411,186.0 420,185.0";
+
+function SignalPlate() {
+  return (
+    <Frame
+      fig="FIG. 03 — INSIDER BUYS"
+      topLeft="EVENT STUDY · 2010–2025"
+      bottomLeft="POSTGRESQL · LIGHTGBM · FAMA-FRENCH"
+      bottomRight="121,768 PURCHASES"
+    >
+      {/* zero line (= the S&P 500) */}
+      <line x1="60" y1="190.5" x2="420" y2="190.5" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="2 4" />
+      <Label x={424} y={202}>S&amp;P 500</Label>
+
+      {/* the filing becomes public: first day an outsider can buy */}
+      <line x1="150" y1="64" x2="150" y2="244" stroke="var(--accent)" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="3 3" className="plate-dash" />
+      <Label x={156} y={72} accent>FILING PUBLIC</Label>
+
+      {/* average path relative to the market */}
+      <polyline points={CAR_PATH} fill="none" stroke="currentColor" strokeOpacity="0.85" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+
+      {/* the jump that happens before you can trade */}
+      <circle cx="146" cy="207.8" r="8" fill="none" stroke="var(--accent)" strokeOpacity="0.6" className="plate-ping" />
+      <circle cx="146" cy="207.8" r="3.5" fill="var(--accent)" />
+      <Label x={140} y={236} anchor="end">+0.7% JUMP</Label>
+
+      <Label x={70} y={82}>−4% BEFORE</Label>
+
+      {/* headline result chip */}
+      <line x1="300" y1="186" x2="318" y2="148" stroke="var(--accent)" strokeOpacity="0.5" strokeDasharray="3 3" />
+      <rect x="252" y="112" width="178" height="34" rx="4" fill="var(--accent)" fillOpacity="0.1" stroke="var(--accent)" strokeOpacity="0.4" />
+      <Label x={262} y={126} accent>+1.24% VS SIMILAR STOCKS</Label>
+      <Label x={262} y={139}>+0.21% VS S&amp;P 500</Label>
+    </Frame>
+  );
+}
+
 /* ── aryan.is-a.dev: the site inside its own case study ─────────── */
 function MetaPlate() {
   return (
     <Frame
-      fig="FIG. 03 — ARYAN.IS-A.DEV"
+      fig="FIG. 04 — ARYAN.IS-A.DEV"
       topLeft="META"
       bottomLeft="NEXT.JS 16 · AI SDK"
       bottomRight="RECURSION DEPTH 01"
@@ -251,5 +291,6 @@ function MetaPlate() {
 export default function ProjectPlate({ kind }: { kind: PlateKind }) {
   if (kind === "vision") return <VisionPlate />;
   if (kind === "launch") return <LaunchPlate />;
+  if (kind === "signal") return <SignalPlate />;
   return <MetaPlate />;
 }
